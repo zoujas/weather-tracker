@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>🌤️ Weather Tracker</h1>
+      <p class="subtitle">Track the current weather in up to three regions.</p>
+    </header>
+
+    <form id="search-form" class="search" autocomplete="off">
+      <div class="search-field">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search for a city or region…"
+          aria-label="Search for a city or region"
+        />
+        <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+      </div>
+      <button type="submit" id="add-btn">Add region</button>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <main id="cards" class="cards" aria-live="polite"></main>
+
+    <template id="card-template">
+      <article class="card">
+        <button class="card-remove" title="Remove" aria-label="Remove region">&times;</button>
+        <div class="card-body">
+          <div class="card-head">
+            <h2 class="card-name"></h2>
+            <p class="card-region"></p>
+          </div>
+          <div class="card-main">
+            <span class="card-icon"></span>
+            <span class="card-temp"></span>
+          </div>
+          <p class="card-desc"></p>
+          <dl class="card-details">
+            <div><dt>Feels like</dt><dd class="d-feels"></dd></div>
+            <div><dt>Humidity</dt><dd class="d-humidity"></dd></div>
+            <div><dt>Wind</dt><dd class="d-wind"></dd></div>
+            <div><dt>Updated</dt><dd class="d-updated"></dd></div>
+          </dl>
+        </div>
+      </article>
+    </template>
+
+    <footer class="app-footer">
+      <button id="refresh-btn" class="ghost">Refresh all</button>
+      <span class="credit">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
